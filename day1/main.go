@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"slices"
 	"sort"
 	"strconv"
 )
@@ -52,7 +53,23 @@ func main() {
 		collector *= int_entry
 	}
 
+	fmt.Println("--- Part 1 Answers ---")
 	fmt.Println(topx)
 	fmt.Println(collector)
+
+	reverse_entries := slices.Clone(entries)
+
+	slices.Reverse(reverse_entries)
+	bottomx := reverse_entries[:3]
+
+	reverse_collector := 1
+	for _, v := range reverse_entries[:3] {
+		int_entry, _ := strconv.Atoi(v.Key)
+		reverse_collector *= int_entry
+	}
+
+	fmt.Println("--- Part 2 Answers ---")
+	fmt.Println(bottomx)
+	fmt.Println(reverse_collector)
 
 }
